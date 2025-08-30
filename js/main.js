@@ -1,19 +1,20 @@
 document.addEventListener('DOMContentLoaded', function() {
-  // Modo oscuro
-  const btn = document.getElementById('modoOscuroBtn');
-  btn?.addEventListener('click', function() {
-    document.body.classList.toggle('dark-mode');
-    document.body.classList.toggle('light-mode');
-    btn.classList.toggle('btn-outline-light');
-    btn.classList.toggle('btn-outline-dark');
-    btn.innerHTML = document.body.classList.contains('dark-mode') ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
-  });
+  // Menú hamburguesa
+  const menuBtn = document.getElementById('menuBtn');
+  const sideMenu = document.getElementById('sideMenu');
+  if(menuBtn && sideMenu) {
+    menuBtn.addEventListener('click', function() {
+      sideMenu.style.display = sideMenu.style.display === 'block' ? 'none' : 'block';
+    });
+  }
 
-  // Animación simple al añadir producto
-  document.querySelectorAll('.btn-outline-dark').forEach(boton => {
-    boton.addEventListener('click', function() {
-      boton.classList.add('pulse');
-      setTimeout(() => boton.classList.remove('pulse'), 400);
+  // Tabs de productos destacados
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function() {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      // Aquí podrías cambiar los productos mostrados según la tab
     });
   });
 });
