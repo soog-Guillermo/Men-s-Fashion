@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Men's Fashion - Tienda</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="light-mode">
+  <div class="tienda-grid">
+    <header class="header">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand ms-3" href="#"><i class="fa-solid fa-gem"></i> Men's Fashion</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto me-3">
+            <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="productos.html"><i class="fa-solid fa-box"></i> Productos</a></li>
+            <li class="nav-item"><a class="nav-link" href="carrito.html"><i class="fa-solid fa-cart-shopping"></i> Carrito</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
+          </ul>
+          <button id="modoOscuroBtn" class="btn btn-outline-light ms-2"><i class="fa-solid fa-moon"></i></button>
+        </div>
+      </nav>
+    </header>
+    <aside class="aside">
+      <h3>Categorías</h3>
+      <ul class="list-unstyled">
+        <li><i class="fa-solid fa-ring"></i> Anillos</li>
+        <li><i class="fa-solid fa-clock"></i> Relojes</li>
+        <li><i class="fa-solid fa-bracelet"></i> Pulseras</li>
+        <li><i class="fa-solid fa-sunglasses"></i> Gafas de sol</li>
+        <li><i class="fa-solid fa-gem"></i> Collares</li>
+      </ul>
+    </aside>
+    <main class="main">
+      <section class="productos-grid">
+        <!-- Grid anidado: productos destacados -->
+        <div class="producto-card">
+          <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Reloj" class="img-fluid rounded-top">
+          <div class="p-3">
+            <h3 class="h5">Reloj de Acero</h3>
+            <p>Elegancia y resistencia en un solo accesorio.</p>
+            <button class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-cart-plus"></i> Añadir</button>
+          </div>
+        </div>
+        <div class="producto-card">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Pulsera de cuero" class="img-fluid rounded-top">
+          <div class="p-3">
+            <h3 class="h5">Pulsera de Cuero</h3>
+            <p>Estilo casual y moderno para cualquier ocasión.</p>
+            <button class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-cart-plus"></i> Añadir</button>
+          </div>
+        </div>
+        <div class="producto-card">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Anillo de plata" class="img-fluid rounded-top">
+          <div class="p-3">
+            <h3 class="h5">Anillo de Plata</h3>
+            <p>Diseño sofisticado para hombres con personalidad.</p>
+            <button class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-cart-plus"></i> Añadir</button>
+          </div>
+        </div>
+        <!-- Más productos... -->
+      </section>
+      <!-- Grid anidado: promociones -->
+      <section class="promo-grid mt-4">
+        <div class="promo-card">Envío gratis por compras mayores a S/ 200 <i class="fa-solid fa-truck"></i></div>
+        <div class="promo-card">Descuentos exclusivos <i class="fa-solid fa-tags"></i></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center">
+        <span>&copy; 2024 Men's Fashion. Todos los derechos reservados.</span>
+        <div>
+          <a href="#" class="text-dark me-3"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="text-dark me-3"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="text-dark"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
