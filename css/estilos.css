@@ -47,6 +47,18 @@ body {
   gap: 0.5rem;
   cursor: pointer;
 }
+
+/* Efecto para el botón MENÚ: transform al hover y al active (click) */
+#menuBtn {
+  transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-shadow 220ms;
+}
+#menuBtn:hover {
+  transform: translateY(-2px) scale(1.02) rotate(-1deg);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+#menuBtn:active {
+  transform: translateY(0) scale(0.99) rotate(0);
+}
 .logo {
   height: 40px;
   margin-right: 1rem;
@@ -89,6 +101,39 @@ body {
 
 .side-menu {
   display: none;
+}
+
+/* ---------------- */
+/* Animación Mi Carrito (círculo que envuelve) */
+/* ---------------- */
+.cart-link { position: relative; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.5rem; border-radius: 999px; }
+.cart-link::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0px;
+  height: 0px;
+  border-radius: 70%;
+  background: rgba(6, 8, 9, 0.12); /* celeste suave */
+  transform: translate(-20%, -20%) scale(0);
+  transition: width 300ms cubic-bezier(.2,.8,.2,1), height 300ms, transform 300ms, opacity 220ms;
+  z-index: 0;
+  pointer-events: none;
+}
+.cart-link:hover::before,
+.cart-link:focus::before {
+  width: 92%;
+  height: 160%;
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+.cart-link > * { position: relative; z-index: 1; }
+.cart-link:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-link::before { transition: none; }
+  #menuBtn { transition: none; }
 }
 
 /* Carrusel principal */
@@ -210,6 +255,33 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
   justify-items: center;
+}
+.tabs .tab { position: relative; overflow: visible; }
+
+/* Partículas (bolitas) que salen al hacer click en las tabs */
+.particle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(0,0);
+  opacity: 1;
+  z-index: 10;
+  will-change: transform, opacity;
+}
+
+@keyframes particle-move {
+  from { transform: translate(0,0) scale(1); opacity: 1; }
+  to   { transform: translate(var(--tx), var(--ty)) scale(0.4); opacity: 0; }
+}
+.particle.animate {
+  animation: particle-move 700ms cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+/* Reduce motion: evitar partículas si el usuario lo pide */
+@media (prefers-reduced-motion: reduce) {
+  .particle { display: none !important; }
 }
 .product-card {
   background: #fff;

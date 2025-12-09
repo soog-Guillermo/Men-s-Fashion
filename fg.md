@@ -17,7 +17,13 @@
   @media (max-width: 600px) {
     .categories-area, .products-carousel, .benefits-area { grid-template-columns: 1fr; }
   }
-  ```
+
+  1200px → laptops pequeñas y tablets grandes.
+
+900px → tablets medianas y celulares grandes.
+
+600px → celulares comunes y pequeños.
+  ``` 
 - **Capturas:** (Agregar capturas de pantalla de móvil, tablet y escritorio).
 
 ### 3.2. Flexbox
@@ -88,4 +94,34 @@ Se utilizó **Bootstrap** para el menú, botones y formularios, acelerando el de
 - **Presencia física:** Tiendas en Lima: Miraflores, Galería Norte, Mall del Sur, Real Plaza Centro Cívico.
 - **Expansión online:** Durante la pandemia, la tienda online creció de 5–8 a 30 pedidos diarios.
 - **Ingresos:** Crecimiento del 20% en 2020, llegando a S/ 1 millón.
+ 
+### 3.5. Animaciones CSS (implementación adicional)
+
+Se añadieron transiciones, transformaciones, animaciones y microinteracciones solicitadas en la interfaz:
+
+- Transiciones suaves al pasar el cursor sobre las tarjetas de producto, que las elevan y amplían ligeramente para destacarlas.
+- Botón "MENÚ": transformaciones suaves al pasar el cursor y al hacer click para aportar retroalimentación.
+- "Mi Carrito": al pasar el cursor se muestra un círculo celeste (pseudo-elemento ::before) que envuelve el enlace; desaparece al retirar el cursor. El elemento tiene transición para entrada y salida suave.
+- Tabs (Vestuarios / Calzado / Accesorios): al pulsar un botón `.tab` se generan partículas (bolitas) que salen radialmente desde el centro del botón y se desvanecen.
+
+Cambios realizados:
+
+- `css/estilos.css` — estilos para el botón de menú (`#menuBtn`), pseudo-elemento `.cart-link::before`, keyframes `particle-move` y reglas para `.particle`.
+- `html/index.html` — añadido `class="cart-link"` al enlace del carrito para poder aplicar la animación del círculo.
+- `js/main.js` — función `spawnParticles(targetEl, count)` que crea las bolitas al hacer click en una `.tab` y las limpia tras la animación.
+
+Accesibilidad y compatibilidad:
+
+- Se respeta `prefers-reduced-motion`: si el usuario lo indica, las partículas no se generan y las transiciones se vuelven instantáneas.
+- Se incluyeron transiciones y estilos sencillos que funcionan en navegadores modernos (Chrome, Edge, Firefox). Para Safari antiguo se añadió soporte genérico en CSS; si detectas algún comportamiento distinto en Safari lo ajustamos con prefijos adicionales.
+
+### 3.6. Compatibilidad entre navegadores (actualizado)
+
+Pruebas recomendadas y observaciones específicas para estas interacciones:
+
+1. Chrome (Chromium) — Las transformaciones y partículas funcionan correctamente; es el entorno donde se ha verificado visualmente.
+2. Edge (Chromium) — Comportamiento igual a Chrome (mismo motor).
+3. Firefox — Soporta las animaciones y keyframes; las partículas funcionan pero la composición puede variar ligeramente (suavidad/aliasing). Probar y capturar pantalla.
+4. Safari — Soporta transform/opacity; el pseudo-elemento del carrito funciona, pero en versiones antiguas podría necesitar `-webkit-` prefijos para keyframes. Se incluyeron prefijos básicos en el CSS donde procedía.
+
 
